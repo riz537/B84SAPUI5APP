@@ -6,25 +6,35 @@
    xmlns:f="sap.ui.layout.form">
    <Page title="I am View1">
       <content>
-         <f:SimpleForm title="Employee Details" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" columnsL="3" >
+         <f:SimpleForm title="Multi Value UI elements Demo" editable="true" layout="ResponsiveGridLayout" 
+          labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4">
             <f:content>
-               <Label text="Employee ID" required="true"></Label>
-               <Input id="oIpEmpId" liveChange="onSubmit"></Input>
-               <Label text="Name" required="true"></Label>
-               <Input id="oIpName" liveChange="onSubmit"></Input>
-               <Label text="Designation"></Label>
-               <Input ></Input>
-               <Label text="Email ID"></Label>
-               <Input ></Input>
-               <Label text="Phone No"></Label>
-               <Input ></Input>
-               <Label text="Salary"></Label>
-               <Input ></Input>
-               <Label text="Status"></Label>
-               <Input ></Input>
-
+              <Label text="I am Select Box"></Label>
+              <Select items="{/EmployeeSet}">
+                <items>
+                  <core:Item text="{Name}"></core:Item>
+                </items>
+              </Select>
+              <Label text="I am Combo Box"></Label>
+              <ComboBox items="{/EmployeeSet}">
+                <items>
+                  <core:Item text="{Name}"></core:Item>
+                </items>
+              </ComboBox>
+              <Label text="I am Multi Combo Box"></Label>
+              <MultiComboBox items="{/EmployeeSet}" showSelectAll="true">
+                <items>
+                  <core:Item text="{Name}"></core:Item>
+                </items>
+              </MultiComboBox>
+              <Label text="I am Radio Button Group"></Label>
+              <RadioButtonGroup buttons="{/EmployeeSet}" columns="6" selectedIndex="3">
+                <buttons>
+                   <RadioButton text="{Name}"></RadioButton>
+                </buttons>
+              </RadioButtonGroup>
             </f:content>
-         </f:SimpleForm>
+          </f:SimpleForm>
 
       </content>
       <footer>
