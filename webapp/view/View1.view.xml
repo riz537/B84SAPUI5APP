@@ -10,25 +10,25 @@
           labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4">
             <f:content>
               <Label text="I am Select Box"></Label>
-              <Select items="{/EmployeeSet}">
+              <Select id="oSelName" items="{/EmployeeSet}" change="onSelFromSelectBox">
                 <items>
-                  <core:Item text="{Name}"></core:Item>
+                  <core:Item text="{Name}" key="{Name}"></core:Item>
                 </items>
               </Select>
               <Label text="I am Combo Box"></Label>
-              <ComboBox items="{/EmployeeSet}">
+              <ComboBox id="oCBName" items="{/EmployeeSet}" selectionChange="onSelFromCB">
                 <items>
-                  <core:Item text="{Name}"></core:Item>
+                  <core:Item text="{Name}" key="{Name}"></core:Item>
                 </items>
               </ComboBox>
               <Label text="I am Multi Combo Box"></Label>
-              <MultiComboBox items="{/EmployeeSet}" showSelectAll="true">
+              <MultiComboBox id="oMCBName"  items="{/EmployeeSet}" showSelectAll="true" selectionFinish="onSelFromMCB">
                 <items>
-                  <core:Item text="{Name}"></core:Item>
+                  <core:Item text="{Name}" key="{Name}"></core:Item>
                 </items>
               </MultiComboBox>
               <Label text="I am Radio Button Group"></Label>
-              <RadioButtonGroup buttons="{/EmployeeSet}" columns="6" selectedIndex="3">
+              <RadioButtonGroup id="RBGName"  buttons="{/EmployeeSet}" select="onSelFromRBG" columns="6" selectedIndex="3">
                 <buttons>
                    <RadioButton text="{Name}"></RadioButton>
                 </buttons>
