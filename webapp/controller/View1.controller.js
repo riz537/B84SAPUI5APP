@@ -10,24 +10,22 @@ sap.ui.define([
         onGoTo2ndView: function () {
             this.getOwnerComponent().getRouter().navTo("RouteView2");
         },
-        onSubmit: function () {
-            var selBoxValue = this.byId("oSelName").getSelectedKey();
-            var comboBoxValue = this.byId("oCBName").getSelectedKey();
-            var mcbValue = this.byId("oMCBName").getSelectedKeys();
-            var selIndex = this.byId("RBGName").getSelectedIndex();
+
+        onPressF4Help: function () {
+            if (!this.dialog) {
+                this.dialog = sap.ui.xmlfragment(this.getView().getId(), "com.demo.b84sapui5app.fragments.EmpTable", this);
+                this.getView().addDependent(this.dialog);
+            }
+            this.dialog.open();
         },
-        onSelFromSelectBox:function(){
-             var selBoxValue = this.byId("oSelName").getSelectedKey();
+        onCloseF4Help: function () {
+            this.dialog.close();
         },
-        onSelFromCB:function(){
-             var comboBoxValue = this.byId("oCBName").getSelectedKey();
-        },
-        onSelFromMCB:function(){
-           var mcbValue = this.byId("oMCBName").getSelectedKeys();
-        },
-        onSelFromRBG:function(){
-              var selIndex = this.byId("RBGName").getSelectedIndex();
+        onPressRow: function (oEvent) {
+            var empId = oEvent.getSource().getBindingContext().getObject().Empid;
+            this.byId("oIpEmpId").setValue(empId);
+            this.dialog.close();
         }
-        
+
     });
 });

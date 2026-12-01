@@ -6,33 +6,15 @@
    xmlns:f="sap.ui.layout.form">
    <Page title="I am View1">
       <content>
-         <f:SimpleForm title="Multi Value UI elements Demo" editable="true" layout="ResponsiveGridLayout" 
-          labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4">
+
+       
+
+
+         <f:SimpleForm title="Value help dialog Demo" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4">
             <f:content>
-              <Label text="I am Select Box"></Label>
-              <Select id="oSelName" items="{/EmployeeSet}" change="onSelFromSelectBox">
-                <items>
-                  <core:Item text="{Name}" key="{Name}"></core:Item>
-                </items>
-              </Select>
-              <Label text="I am Combo Box"></Label>
-              <ComboBox id="oCBName" items="{/EmployeeSet}" selectionChange="onSelFromCB">
-                <items>
-                  <core:Item text="{Name}" key="{Name}"></core:Item>
-                </items>
-              </ComboBox>
-              <Label text="I am Multi Combo Box"></Label>
-              <MultiComboBox id="oMCBName"  items="{/EmployeeSet}" showSelectAll="true" selectionFinish="onSelFromMCB">
-                <items>
-                  <core:Item text="{Name}" key="{Name}"></core:Item>
-                </items>
-              </MultiComboBox>
-              <Label text="I am Radio Button Group"></Label>
-              <RadioButtonGroup id="RBGName"  buttons="{/EmployeeSet}" select="onSelFromRBG" columns="6" selectedIndex="3">
-                <buttons>
-                   <RadioButton text="{Name}"></RadioButton>
-                </buttons>
-              </RadioButtonGroup>
+              <Label text="Enter the Employee ID"></Label>
+              <Input id="oIpEmpId" showValueHelp="true" valueHelpRequest="onPressF4Help"></Input>
+             
             </f:content>
           </f:SimpleForm>
 
@@ -40,7 +22,7 @@
       <footer>
          <Bar >
             <contentRight>
-              <Button text="Submit" type="Emphasized" press="onSubmit"></Button>
+               <Button text="Submit" type="Emphasized" press="onSubmit"></Button>
             </contentRight>
 
          </Bar>
