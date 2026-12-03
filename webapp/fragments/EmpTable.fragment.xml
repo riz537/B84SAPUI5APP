@@ -1,7 +1,7 @@
 <c:FragmentDefinition xmlns="sap.m"
     xmlns:c="sap.ui.core">
 
-    <Dialog title="Select an Employee">
+    <Dialog title="Select an Employee" contentWidth="50%">
         <Table items="{/EmployeeSet}">
             <columns>
                 <Column >

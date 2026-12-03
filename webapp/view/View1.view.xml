@@ -6,17 +6,127 @@
    xmlns:f="sap.ui.layout.form">
    <Page title="I am View1">
       <content>
+         <Panel headerText="Filter/Sort Employees" expandable="true" expanded="true" class="sapUiSmallMargin" width="auto">
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" emptySpanL="0" emptySpanM="0" columnsL="3" columnsM="3">
+               <f:content>
+                  <core:Title text="Filters"></core:Title>
+                  <Label text="Employee ID"></Label>
+                  <Input id="oIpEmpId"></Input>
+                  <Label text="Employee Name"></Label>
+                  <Input id="oIpName" suggestionItems="{/EmployeeSet}">
+                     <suggestionItems>
+                        <core:Item text="{Name}"></core:Item>
+                     </suggestionItems>
+                  </Input>
+                  <Label text="Designation"></Label>
+                  <Input id="oIpDesig"></Input>
+                  <Label text="Rating"></Label>
+                  <Input id="oIpRating"></Input>
+                  <core:Title text="Sort"></core:Title>
+                  <Label text="Sort field"></Label>
+                  <ComboBox id="oCBSortField">
+                     <items>
+                        <core:Item text="Name" key="Name"></core:Item>
+                        <core:Item text="Designation" key="Desig"></core:Item>
+                        <core:Item text="Salary" key="Salary"></core:Item>
+                        <core:Item text="Rating" key="Rating"></core:Item>
+                     </items>
+                  </ComboBox>
+                  <Label text="Sort order"></Label>
+                  <RadioButtonGroup id="oRBGSortOrder" selectedIndex="-1" columns="2">
+                     <buttons>
+                        <RadioButton text="Ascending"></RadioButton>
+                        <RadioButton text="Descending"></RadioButton>
+                     </buttons>
+                  </RadioButtonGroup>
 
-       
+                  <core:Title text="Group"></core:Title>
+                  <Label text="Group field"></Label>
+                  <ComboBox id="oCBGroupField">
+                     <items>
+                        <core:Item text="Rating" key="Rating"></core:Item>
+                        <core:Item text="Designation" key="Desig"></core:Item>
+                     </items>
+                  </ComboBox>
 
+                  <Label text="Group order"></Label>
+                  <RadioButtonGroup id="oRBGGroupOrder" selectedIndex="-1" columns="2">
+                     <buttons>
+                        <RadioButton text="Ascending"></RadioButton>
+                        <RadioButton text="Descending"></RadioButton>
+                     </buttons>
+                  </RadioButtonGroup>
+               </f:content>
+            </f:SimpleForm>
+            <FlexBox justifyContent="End">
+               <Button text="Go" type="Emphasized" icon="sap-icon://accept" press="onPressGo"></Button>
+               <Button text="Reset" type="Reject" class="sapUiTinyMarginBegin" icon="sap-icon://reset"></Button>
+            </FlexBox>
 
-         <f:SimpleForm title="Value help dialog Demo" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4">
+         </Panel>
+
+         <Table id="oTabEmp" items="{/EmployeeSet}" class="sapUiSmallMargin" width="auto">
+            <headerToolbar>
+               <Toolbar >
+                  <Title text="Employee List"></Title>
+               </Toolbar>
+            </headerToolbar>
+            <columns>
+               <Column >
+                  <Text text="Employee ID"></Text>
+               </Column>
+               <Column >
+                  <Text text="Employee Name"></Text>
+               </Column>
+               <Column >
+                  <Text text="Designation"></Text>
+               </Column>
+               <Column >
+                  <Text text="Salary"></Text>
+               </Column>
+               <Column >
+                  <Text text="Rating"></Text>
+               </Column>
+            </columns>
+            <items>
+               <ColumnListItem >
+                  <Text text="{Empid}"></Text>
+                  <Text text="{Name}"></Text>
+                  <Text text="{Desig}"></Text>
+                  <Text text="{Salary}"></Text>
+                  <Text text="{Rating}"></Text>
+               </ColumnListItem>
+            </items>
+         </Table>
+
+         <!-- <f:SimpleForm title="Multi Value UI elements Demo" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4">
             <f:content>
-              <Label text="Enter the Employee ID"></Label>
-              <Input id="oIpEmpId" showValueHelp="true" valueHelpRequest="onPressF4Help"></Input>
-             
+              <Label text="I am Select Box"></Label>
+              <Select id="oSelName" items="{/EmployeeSet}" change="onSelFromSelectBox">
+                <items>
+                  <core:Item text="{Name}" key="{Name}"></core:Item>
+                </items>
+              </Select>
+              <Label text="I am Combo Box"></Label>
+              <ComboBox id="oCBName" items="{/EmployeeSet}" selectionChange="onSelFromCB">
+                <items>
+                  <core:Item text="{Name}" key="{Name}"></core:Item>
+                </items>
+              </ComboBox>
+              <Label text="I am Multi Combo Box"></Label>
+              <MultiComboBox id="oMCBName" items="{/EmployeeSet}" showSelectAll="true" selectionFinish="onSelFromMCB">
+                <items>
+                  <core:Item text="{Name}" key="{Name}"></core:Item>
+                </items>
+              </MultiComboBox>
+              <Label text="I am Radio Button Group"></Label>
+              <RadioButtonGroup id="RBGName" buttons="{/EmployeeSet}" select="onSelFromRBG" columns="6" selectedIndex="3">
+                <buttons>
+                   <RadioButton text="{Name}"></RadioButton>
+                </buttons>
+              </RadioButtonGroup>
             </f:content>
-          </f:SimpleForm>
+          </f:SimpleForm> -->
 
       </content>
       <footer>
