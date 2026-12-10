@@ -6,7 +6,7 @@
    xmlns:f="sap.ui.layout.form">
    <Page title="I am View1">
       <content>
-         <Panel headerText="Filter/Sort Employees" expandable="true" expanded="true" class="sapUiSmallMargin" width="auto">
+         <Panel headerText="Filter/Sort Employees" expandable="true" expanded="false" class="sapUiSmallMargin" width="auto">
             <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" emptySpanL="0" emptySpanM="0" columnsL="3" columnsM="3">
                <f:content>
                   <core:Title text="Filters"></core:Title>
@@ -69,6 +69,10 @@
             <headerToolbar>
                <Toolbar >
                   <Title text="Employee List"></Title>
+                  <ToolbarSpacer ></ToolbarSpacer>
+                  <Button text="Create" icon="sap-icon://add" type="Emphasized" press="onCreate"></Button>
+                  <Button icon="sap-icon://print" type="Emphasized" press="onPrintButtonPress"></Button>
+                  <Button icon="sap-icon://excel-attachment" type="Emphasized" press="onExportToXL"></Button>
                </Toolbar>
             </headerToolbar>
             <columns>
@@ -87,53 +91,27 @@
                <Column >
                   <Text text="Rating"></Text>
                </Column>
+               <Column >
+                  <Text text="Status"></Text>
+               </Column>
             </columns>
             <items>
-               <ColumnListItem >
+               <ColumnListItem type="Active" press="onPressRow">
                   <Text text="{Empid}"></Text>
                   <Text text="{Name}"></Text>
                   <Text text="{Desig}"></Text>
                   <Text text="{Salary}"></Text>
-                  <Text text="{Rating}"></Text>
+                  <ObjectStatus text="{path:'Rating',formatter:'.f.formatRating'}" state="{path:'Rating',formatter:'.f.formatRatingColor'}"></ObjectStatus>
+                  <ObjectStatus text="{Status}" state="{=${Status}==='PERMANENT'?'Success':'Error'}" inverted="true"></ObjectStatus>
                </ColumnListItem>
             </items>
          </Table>
 
-         <!-- <f:SimpleForm title="Multi Value UI elements Demo" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4">
-            <f:content>
-              <Label text="I am Select Box"></Label>
-              <Select id="oSelName" items="{/EmployeeSet}" change="onSelFromSelectBox">
-                <items>
-                  <core:Item text="{Name}" key="{Name}"></core:Item>
-                </items>
-              </Select>
-              <Label text="I am Combo Box"></Label>
-              <ComboBox id="oCBName" items="{/EmployeeSet}" selectionChange="onSelFromCB">
-                <items>
-                  <core:Item text="{Name}" key="{Name}"></core:Item>
-                </items>
-              </ComboBox>
-              <Label text="I am Multi Combo Box"></Label>
-              <MultiComboBox id="oMCBName" items="{/EmployeeSet}" showSelectAll="true" selectionFinish="onSelFromMCB">
-                <items>
-                  <core:Item text="{Name}" key="{Name}"></core:Item>
-                </items>
-              </MultiComboBox>
-              <Label text="I am Radio Button Group"></Label>
-              <RadioButtonGroup id="RBGName" buttons="{/EmployeeSet}" select="onSelFromRBG" columns="6" selectedIndex="3">
-                <buttons>
-                   <RadioButton text="{Name}"></RadioButton>
-                </buttons>
-              </RadioButtonGroup>
-            </f:content>
-          </f:SimpleForm> -->
 
       </content>
       <footer>
          <Bar >
-            <contentRight>
-               <Button text="Submit" type="Emphasized" press="onSubmit"></Button>
-            </contentRight>
+           
 
          </Bar>
       </footer>

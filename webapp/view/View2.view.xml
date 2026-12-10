@@ -1,10 +1,35 @@
 <mvc:View controllerName="com.demo.b84sapui5app.controller.View2"
-    xmlns:mvc="sap.ui.core.mvc"   xmlns:core="sap.ui.core"
-    xmlns="sap.m">
-    <Page  title="I am View2" showNavButton="true" navButtonPress="onNavBack">
-      <content>
-         <core:Fragment fragmentName="com.demo.b84sapui5app.fragments.EmpTable"/>
-      
-      </content>
-    </Page>
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form"
+  xmlns="sap.m">
+  <Page title="I am View2" showNavButton="true" navButtonPress="onNavBack">
+    <content>
+      <ObjectHeader title="{Name}" number="{Salary}" numberUnit="INR">
+        <attributes>
+          <ObjectAttribute title="Employee ID" text="{Empid}"></ObjectAttribute>
+          <ObjectAttribute title="Designation" text="{Desig}"></ObjectAttribute>
+        </attributes>
+        <statuses>
+          <ObjectStatus text="{Status}"></ObjectStatus>
+        </statuses>
+      </ObjectHeader>
+      <IconTabBar >
+        <items>
+          <IconTabFilter icon="sap-icon://hint">
+            <f:SimpleForm title="Selected Employee Details" editable="false" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4">
+              <f:content>
+                <Label text="Emplyee Id"></Label>
+                <Text text="{Empid}"></Text>
+                <Label text="Emplyee Name"></Label>
+                <Text text="{Name}"></Text>
+                <Label text="Emplyee Designation"></Label>
+                <Text text="{Desig}"></Text>
+              </f:content>
+            </f:SimpleForm>
+          </IconTabFilter>
+        </items>
+      </IconTabBar>
+    </content>
+  </Page>
 </mvc:View>

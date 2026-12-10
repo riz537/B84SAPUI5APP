@@ -98,9 +98,16 @@
         },
         {
           "name": "RouteView2",
-          "pattern": "secondview",
+          "pattern": "secondview/{key}",
           "target": [
             "TargetView2"
+          ]
+        },
+        {
+          "name": "RouteView3",
+          "pattern": "CreateEmp",
+          "target": [
+            "TargetView3"
           ]
         }
       ],
@@ -112,6 +119,10 @@
         "TargetView2": {
           "id": "View2",
           "name": "View2"
+        },
+        "TargetView3": {
+          "id": "CreateEmp",
+          "name": "CreateEmp"
         }
       }
     },

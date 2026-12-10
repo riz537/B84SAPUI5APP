@@ -2,11 +2,14 @@ sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/m/MessageBox",
     "sap/ui/model/Filter",
-    "sap/ui/model/Sorter"
-], (Controller, MessageBox, Filter, Sorter) => {
+    "sap/ui/model/Sorter",
+    "com/demo/b84sapui5app/model/formatter",
+    "./BaseController"
+], (Controller, MessageBox, Filter, Sorter,formatter,BaseController) => {
     "use strict";
 
-    return Controller.extend("com.demo.b84sapui5app.controller.View1", {
+    return BaseController.extend("com.demo.b84sapui5app.controller.View1", {
+        f:formatter,
         onInit() {
         },
         onGoTo2ndView: function () {
@@ -25,8 +28,11 @@ sap.ui.define([
         },
         onPressRow: function (oEvent) {
             var empId = oEvent.getSource().getBindingContext().getObject().Empid;
-            this.byId("oIpEmpId").setValue(empId);
-            this.dialog.close();
+        //    this.byId("oSFSelEmpDetails").bindElement("/EmployeeSet('"+empId+"')");
+            this.getOwnerComponent().getRouter().navTo("RouteView2",{
+                key: empId
+            });
+
         },
         onPressGo: function () {
             var aFilters = [];
@@ -84,6 +90,41 @@ sap.ui.define([
             }
             this.byId("oTabEmp").getBinding("items").sort(aSorters);
 
+        },
+        onExportToXL: function() {
+			var aCols, oRowBinding, oSettings, oSheet;
+			oRowBinding = this.getView().byId('oTabEmp').getBinding('items');
+			// place your table columns and odata properties
+			aCols = [{
+				label: 'Employee ID',
+				property: 'Empid'
+			}, {
+				label: 'Name',
+				property: 'Name'
+			}, {
+				label: 'Designation',
+				property: 'Desig'
+			},  {
+				label: 'Email',
+				property: 'Email'
+			}, {
+				label: 'Phone.No',
+				property: 'Phone'
+			}, {
+				label: 'Salary',
+				property: 'Salary',
+				type:'Number',
+				delimiter: true,
+				scale: 2
+			}];
+			this.exportToXL(aCols,oRowBinding,"Employees.xlsx");
+
+		},
+        onPrintButtonPress:function(){
+            window.print();
+        },
+        onCreate:function(){
+            this.getOwnerComponent().getRouter().navTo("RouteView3");
         }
 
     });
