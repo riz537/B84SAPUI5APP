@@ -1,0 +1,38 @@
+<mvc:View controllerName="com.demo.b84sapui5app.controller.UpdateEmp"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form"
+  xmlns="sap.m">
+  <Page title="Update Employee" showNavButton="true" navButtonPress="onNavBack">
+    <content>
+     <f:SimpleForm title="Employee Details" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" >
+            <f:content>
+               <Label text="Employee ID"></Label>
+               <Input id="oIpEmpId" enabled="false" value="{Empid}"></Input>
+               <Label text="Name"></Label>
+               <Input id="oIpName" value="{Name}"></Input>
+               <Label text="Designation"></Label>
+               <Input id="oIpDesig" value="{Desig}"></Input>
+               <Label text="Email ID"></Label>
+               <Input id="oIpEmail" value="{Email}"></Input>
+               <Label text="Phone No"></Label>
+               <Input id="oIpPhone" value="{Phone}"></Input>
+               <Label text="Salary"></Label>
+               <Input id="oIpSalary" value="{Salary}"></Input>
+               <Label text="Status"></Label>
+               <Input id="oIpStatus" value="{Status}"></Input>
+               <Label text="Rating"></Label>
+               <Input id="oIpRating" value="{Rating}"></Input>
+            </f:content>
+         </f:SimpleForm>
+     
+    </content>
+    <footer>
+      <Bar >
+        <contentRight>
+          <Button text="Save" icon="sap-icon://save" type="Emphasized" press="onSave"></Button>
+        </contentRight>
+      </Bar>
+    </footer>
+  </Page>
+</mvc:View>

@@ -109,6 +109,13 @@
           "target": [
             "TargetView3"
           ]
+        },
+        {
+          "name": "RouteView4",
+          "pattern": "UpdateEmp/{key}",
+          "target": [
+            "TargetView4"
+          ]
         }
       ],
       "targets": {
@@ -123,6 +130,10 @@
         "TargetView3": {
           "id": "CreateEmp",
           "name": "CreateEmp"
+        },
+        "TargetView4": {
+          "id": "UpdateEmp",
+          "name": "UpdateEmp"
         }
       }
     },

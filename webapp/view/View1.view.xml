@@ -65,12 +65,14 @@
 
          </Panel>
 
-         <Table id="oTabEmp" items="{/EmployeeSet}" class="sapUiSmallMargin" width="auto">
+         <Table id="oTabEmp" items="{/EmployeeSet}" class="sapUiSmallMargin" width="auto" mode="SingleSelectLeft">
             <headerToolbar>
                <Toolbar >
                   <Title text="Employee List"></Title>
                   <ToolbarSpacer ></ToolbarSpacer>
                   <Button text="Create" icon="sap-icon://add" type="Emphasized" press="onCreate"></Button>
+                  <Button text="Update" icon="sap-icon://edit" type="Emphasized" press="onEdit"></Button>
+                  <Button text="Delete" icon="sap-icon://delete" type="Emphasized" press="onDelete"></Button>
                   <Button icon="sap-icon://print" type="Emphasized" press="onPrintButtonPress"></Button>
                   <Button icon="sap-icon://excel-attachment" type="Emphasized" press="onExportToXL"></Button>
                </Toolbar>
@@ -96,7 +98,7 @@
                </Column>
             </columns>
             <items>
-               <ColumnListItem type="Active" press="onPressRow">
+               <ColumnListItem type="Navigation" press="onPressRow">
                   <Text text="{Empid}"></Text>
                   <Text text="{Name}"></Text>
                   <Text text="{Desig}"></Text>

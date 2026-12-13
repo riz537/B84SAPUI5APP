@@ -5,11 +5,11 @@ sap.ui.define([
     "sap/ui/model/Sorter",
     "com/demo/b84sapui5app/model/formatter",
     "./BaseController"
-], (Controller, MessageBox, Filter, Sorter,formatter,BaseController) => {
+], (Controller, MessageBox, Filter, Sorter, formatter, BaseController) => {
     "use strict";
 
     return BaseController.extend("com.demo.b84sapui5app.controller.View1", {
-        f:formatter,
+        f: formatter,
         onInit() {
         },
         onGoTo2ndView: function () {
@@ -28,8 +28,8 @@ sap.ui.define([
         },
         onPressRow: function (oEvent) {
             var empId = oEvent.getSource().getBindingContext().getObject().Empid;
-        //    this.byId("oSFSelEmpDetails").bindElement("/EmployeeSet('"+empId+"')");
-            this.getOwnerComponent().getRouter().navTo("RouteView2",{
+            //    this.byId("oSFSelEmpDetails").bindElement("/EmployeeSet('"+empId+"')");
+            this.getOwnerComponent().getRouter().navTo("RouteView2", {
                 key: empId
             });
 
@@ -72,7 +72,7 @@ sap.ui.define([
                         var rating = oBindingContext.getObject().Rating;
                         return {
                             key: rating,
-                            text: "Rating :"+rating
+                            text: "Rating :" + rating
                         }
                     }
 
@@ -91,40 +91,70 @@ sap.ui.define([
             this.byId("oTabEmp").getBinding("items").sort(aSorters);
 
         },
-        onExportToXL: function() {
-			var aCols, oRowBinding, oSettings, oSheet;
-			oRowBinding = this.getView().byId('oTabEmp').getBinding('items');
-			// place your table columns and odata properties
-			aCols = [{
-				label: 'Employee ID',
-				property: 'Empid'
-			}, {
-				label: 'Name',
-				property: 'Name'
-			}, {
-				label: 'Designation',
-				property: 'Desig'
-			},  {
-				label: 'Email',
-				property: 'Email'
-			}, {
-				label: 'Phone.No',
-				property: 'Phone'
-			}, {
-				label: 'Salary',
-				property: 'Salary',
-				type:'Number',
-				delimiter: true,
-				scale: 2
-			}];
-			this.exportToXL(aCols,oRowBinding,"Employees.xlsx");
+        onExportToXL: function () {
+            var aCols, oRowBinding, oSettings, oSheet;
+            oRowBinding = this.getView().byId('oTabEmp').getBinding('items');
+            // place your table columns and odata properties
+            aCols = [{
+                label: 'Employee ID',
+                property: 'Empid'
+            }, {
+                label: 'Name',
+                property: 'Name'
+            }, {
+                label: 'Designation',
+                property: 'Desig'
+            }, {
+                label: 'Email',
+                property: 'Email'
+            }, {
+                label: 'Phone.No',
+                property: 'Phone'
+            }, {
+                label: 'Salary',
+                property: 'Salary',
+                type: 'Number',
+                delimiter: true,
+                scale: 2
+            }];
+            this.exportToXL(aCols, oRowBinding, "Employees.xlsx");
 
-		},
-        onPrintButtonPress:function(){
+        },
+        onPrintButtonPress: function () {
             window.print();
         },
-        onCreate:function(){
+        onCreate: function () {
             this.getOwnerComponent().getRouter().navTo("RouteView3");
+        },
+        onEdit: function () {
+            var selRow = this.byId("oTabEmp").getSelectedItem();
+            if (selRow === null) {
+                MessageBox.error("Please select the employee first");
+                return;
+            }
+            var empId = selRow.getBindingContext().getObject().Empid;
+
+            this.getOwnerComponent().getRouter().navTo("RouteView4", {
+                key: empId
+            });
+
+        },
+        onDelete: function () {
+            var selRow = this.byId("oTabEmp").getSelectedItem();
+            if (selRow === null) {
+                MessageBox.error("Please select the employee first");
+                return;
+            }
+            var empId = selRow.getBindingContext().getObject().Empid;
+            var oModel = this.getOwnerComponent().getModel();
+            oModel.remove("/EmployeeSet('" + empId + "')", {
+                success: function (oData,response) {
+                    MessageBox.success("Employee Deleted Successfully");
+                },
+                error: function (oError) {
+                    MessageBox.error("Oops! Some error occured please contact the support team");
+                }
+            });
         }
 
     });

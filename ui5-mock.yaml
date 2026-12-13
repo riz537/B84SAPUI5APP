@@ -9,17 +9,16 @@ server:
     - name: fiori-tools-proxy
       afterMiddleware: compression
       configuration:
-        ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        ignoreCertErrors: false
         ui5:
           path:
             - /resources
             - /test-resources
           url: https://ui5.sap.com
         backend:
-          - path: /sap/opu/odata/sap/ZB84_EMP_SRV
-            url: http://103.44.1.206:8028
+          - path: /sap
+            url: http://49.206.197.28:8012
             client: '800'
-            authenticationType: basic
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:

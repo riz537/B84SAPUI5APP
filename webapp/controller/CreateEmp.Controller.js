@@ -23,7 +23,7 @@ sap.ui.define([
                 Phone: this.byId("oIpPhone").getValue(),
                 Salary: this.byId("oIpSalary").getValue(),
                 Status: this.byId("oIpStatus").getValue(),
-                Rating:  parseInt(this.byId("oIpRating").getValue()) 
+                Rating: parseInt(this.byId("oIpRating").getValue())
             };
             oModel.create("/EmployeeSet", payload, {
                 success: function (oData, response) {
@@ -33,7 +33,7 @@ sap.ui.define([
                     MessageBox.error("Oops! Some error occured please contact the support team");
                 }
             });
-        
+
 
         }
 
