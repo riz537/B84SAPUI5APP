@@ -11,7 +11,7 @@
           <ObjectAttribute title="Designation" text="{Desig}"></ObjectAttribute>
         </attributes>
         <statuses>
-          <ObjectStatus text="{Status}"></ObjectStatus>
+          <ObjectStatus text="{Status}" state="{=${Status} === 'PERMANENT'?'Success':'Error'}" inverted="true"></ObjectStatus>
         </statuses>
       </ObjectHeader>
       <IconTabBar >
@@ -23,10 +23,44 @@
                 <Text text="{Empid}"></Text>
                 <Label text="Emplyee Name"></Label>
                 <Text text="{Name}"></Text>
-                <Label text="Emplyee Designation"></Label>
+                <Label text="Designation"></Label>
                 <Text text="{Desig}"></Text>
+                <Label text="Email ID"></Label>
+                <Text text="{Email}"></Text>
+                <Label text="Phone Number"></Label>
+                <Text text="{Phone}"></Text>
+                <Label text="Salary"></Label>
+                <Text text="{Salary}"></Text>
+                <Label text="Status"></Label>
+                <Text text="{Status}"></Text>
+                <Label text="Rating"></Label>
+                <RatingIndicator value="{Rating}" enabled="false"></RatingIndicator>
               </f:content>
             </f:SimpleForm>
+          </IconTabFilter>
+          <IconTabFilter icon="sap-icon://validate">
+            <Table headerText="Certifications" items="{toCertifications}">
+              <columns>
+                <Column >
+                  <Text text="Employee Id"></Text>
+                </Column>
+                <Column >
+                  <Text text="Certification Code"></Text>
+                </Column>
+                <Column >
+                  <Text text="Certification Description"></Text>
+                </Column>
+              </columns>
+              <items>
+                <ColumnListItem >
+                  <Text text="{Empid}"></Text>
+                  <Text text="{Code}"></Text>
+                  <Text text="{Description}"></Text>
+                </ColumnListItem>
+
+              </items>
+            </Table>
+
           </IconTabFilter>
         </items>
       </IconTabBar>
