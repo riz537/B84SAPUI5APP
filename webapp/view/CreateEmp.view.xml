@@ -1,31 +1,73 @@
 <mvc:View controllerName="com.demo.b84sapui5app.controller.CreateEmp"
   xmlns:mvc="sap.ui.core.mvc"
-  xmlns:core="sap.ui.core"
+  xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified"
   xmlns:f="sap.ui.layout.form"
-  xmlns="sap.m">
+  xmlns="sap.m" xmlns:up="sap.m.upload">
   <Page title="Create Employee" showNavButton="true" navButtonPress="onNavBack">
     <content>
-     <f:SimpleForm title="Employee Details" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" >
-            <f:content>
-               <Label text="Employee ID"></Label>
-               <Input id="oIpEmpId"></Input>
-               <Label text="Name"></Label>
-               <Input id="oIpName"></Input>
-               <Label text="Designation"></Label>
-               <Input id="oIpDesig"></Input>
-               <Label text="Email ID"></Label>
-               <Input id="oIpEmail"></Input>
-               <Label text="Phone No"></Label>
-               <Input id="oIpPhone"></Input>
-               <Label text="Salary"></Label>
-               <Input id="oIpSalary"></Input>
-               <Label text="Status"></Label>
-               <Input id="oIpStatus"></Input>
-               <Label text="Rating"></Label>
-               <Input id="oIpRating"></Input>
-            </f:content>
-         </f:SimpleForm>
-     
+      <f:SimpleForm title="Employee Details" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4">
+        <f:content>
+          <Label text="Employee ID"></Label>
+          <Input id="oIpEmpId"></Input>
+          <Label text="Name"></Label>
+          <Input id="oIpName"></Input>
+          <Label text="Designation"></Label>
+          <Input id="oIpDesig"></Input>
+          <Label text="Email ID"></Label>
+          <Input id="oIpEmail"></Input>
+          <Label text="Phone No"></Label>
+          <Input id="oIpPhone"></Input>
+          <Label text="Salary"></Label>
+          <Input id="oIpSalary"></Input>
+          <Label text="Status"></Label>
+          <Input id="oIpStatus"></Input>
+          <Label text="Rating"></Label>
+          <Input id="oIpRating"></Input>
+        </f:content>
+      </f:SimpleForm>
+
+      <Table items="{certModel>/aCerts}" class="sapUiSmallMargin" width="auto">
+        <headerToolbar>
+          <Toolbar >
+            <Title text="Add Certifications"></Title>
+            <ToolbarSpacer ></ToolbarSpacer>
+            <Button text="Add" icon="sap-icon://add" type="Emphasized" press="onAddRow"></Button>
+          </Toolbar>
+        </headerToolbar>
+        <columns>
+          <Column >
+            <Text text="Employee ID"></Text>
+          </Column>
+          <Column >
+            <Text text="Certification Code"></Text>
+          </Column>
+          <Column >
+            <Text text="Description"></Text>
+          </Column>
+          <Column >
+            <Text text="Delete"></Text>
+          </Column>
+        </columns>
+        <items>
+          <ColumnListItem >
+            <Text text="{certModel>Empid}"></Text>
+            <Input value="{certModel>Code}"></Input>
+            <Input value="{certModel>Description}"></Input>
+            <Button icon="sap-icon://delete" type="Reject" press="onDelRow"></Button>
+          </ColumnListItem>
+        </items>
+      </Table>
+      <f:SimpleForm title="Upload your Photo" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4">
+        <f:content>
+         <Label text="Browse your photo"></Label>
+            <u:FileUploader id="oFileUploader" uploadUrl="/sap/opu/odata/sap/ZB84_EMP_SRV/PhotoSet" sendXHR="true" useMultipart="false"
+            change="onFileSelect" uploadComplete="onUploadComplete"></u:FileUploader>
+        </f:content>
+      </f:SimpleForm>
+      <up:UploadSet id="oUploadSet" instantUpload="false" multiple="true" uploadUrl="/sap/opu/odata/sap/ZB84_EMP_SRV/DocSet" 
+				uploadCompleted="onDocUploadCompleted"></up:UploadSet>
+
+
     </content>
     <footer>
       <Bar >

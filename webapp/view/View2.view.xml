@@ -5,7 +5,7 @@
   xmlns="sap.m">
   <Page title="I am View2" showNavButton="true" navButtonPress="onNavBack">
     <content>
-      <ObjectHeader title="{Name}" number="{Salary}" numberUnit="INR">
+      <ObjectHeader iconActive="true" iconPress="downloadPhoto" icon="/sap/opu/odata/sap/ZB84_EMP_SRV/PhotoSet('{Empid}')/$value" title="{Name}" number="{Salary}" numberUnit="INR">
         <attributes>
           <ObjectAttribute title="Employee ID" text="{Empid}"></ObjectAttribute>
           <ObjectAttribute title="Designation" text="{Desig}"></ObjectAttribute>
