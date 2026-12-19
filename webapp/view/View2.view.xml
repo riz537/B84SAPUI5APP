@@ -62,6 +62,30 @@
             </Table>
 
           </IconTabFilter>
+          <IconTabFilter icon="sap-icon://attachment">
+            <Table headerText="Documents" items="{toDocs}">
+              <columns>
+                <Column >
+                  <Text text="Employee Id"></Text>
+                </Column>
+                <Column >
+                  <Text text="File Name"></Text>
+                </Column>
+                <Column >
+                  <Text text="Download"></Text>
+                </Column>
+              </columns>
+              <items>
+                <ColumnListItem >
+                  <Text text="{Empid}"></Text>
+                  <Text text="{Filename}"></Text>
+                  <Button icon="sap-icon://download" type="Reject" press="downloadDoc"></Button>
+                </ColumnListItem>
+
+              </items>
+            </Table>
+
+          </IconTabFilter>
         </items>
       </IconTabBar>
     </content>

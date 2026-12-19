@@ -16,6 +16,12 @@ sap.ui.define([
           var url = "/sap/opu/odata/sap/ZB84_EMP_SRV/PhotoSet('"+this.empId+"')/$value";
           sap.m.URLHelper.redirect(url,false);
         },
+        downloadDoc:function(oEvent){
+          var empId = oEvent.getSource().getParent().getBindingContext().getObject().Empid;
+          var fileName = oEvent.getSource().getParent().getBindingContext().getObject().Filename;
+          var url = "/sap/opu/odata/sap/ZB84_EMP_SRV/DocSet(Empid='"+empId+"',Filename='"+fileName+"')/$value";
+          sap.m.URLHelper.redirect(url,false);
+        }
         
 
     });

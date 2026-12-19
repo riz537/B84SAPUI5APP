@@ -70,6 +70,7 @@
                <Toolbar >
                   <Title text="Employee List"></Title>
                   <ToolbarSpacer ></ToolbarSpacer>
+                  <Button text="Create Bulk Employees" icon="sap-icon://add" type="Emphasized" press="onCreateBulkEmp"></Button>
                   <Button text="Create" icon="sap-icon://add" type="Emphasized" press="onCreate"></Button>
                   <Button text="Update" icon="sap-icon://edit" type="Emphasized" press="onEdit"></Button>
                   <Button text="Delete" icon="sap-icon://delete" type="Emphasized" press="onDelete"></Button>

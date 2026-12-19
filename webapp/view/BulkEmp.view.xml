@@ -1,0 +1,58 @@
+<mvc:View controllerName="com.demo.b84sapui5app.controller.BulkEmp"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns:u="sap.ui.unified"
+  xmlns:f="sap.ui.layout.form"
+  xmlns="sap.m"
+  xmlns:up="sap.m.upload">
+  <Page title="Create Bulk Employees" showNavButton="true" navButtonPress="onNavBack">
+    <content>
+      <f:SimpleForm class="sapUiSmallMargin" width="auto" title="Upload XL" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4">
+        <f:content>
+          <Label text="Select the XL"></Label>
+          <u:FileUploader id="oFileUploader" change="onSelectFile" uploadOnChange="true" buttonText="Browse" icon="sap-icon://upload" ></u:FileUploader>
+        </f:content>
+      </f:SimpleForm>
+      <Table id="oTabEmp" items="{bulkEmpModel>/aEmps}" class="sapUiSmallMargin" width="auto" >
+        <columns>
+          <Column >
+            <Text text="Employee ID"></Text>
+          </Column>
+          <Column >
+            <Text text="Employee Name"></Text>
+          </Column>
+          <Column >
+            <Text text="Designation"></Text>
+          </Column>
+          <Column >
+            <Text text="Salary"></Text>
+          </Column>
+          <Column >
+            <Text text="Rating"></Text>
+          </Column>
+          <Column >
+            <Text text="Status"></Text>
+          </Column>
+        </columns>
+        <items>
+          <ColumnListItem >
+            <Text text="{bulkEmpModel>Empid}"></Text>
+            <Text text="{bulkEmpModel>Name}"></Text>
+            <Text text="{bulkEmpModel>Desig}"></Text>
+            <Text text="{bulkEmpModel>Salary}"></Text>
+            <Text text="{bulkEmpModel>Rating}"></Text>
+            <Text text="{bulkEmpModel>Status}"></Text>
+          </ColumnListItem>
+        </items>
+      </Table>
+
+    </content>
+    <footer>
+      <Bar >
+        <contentRight>
+          <Button text="Save" icon="sap-icon://save" type="Emphasized" press="onSave"></Button>
+        </contentRight>
+      </Bar>
+    </footer>
+  </Page>
+</mvc:View>

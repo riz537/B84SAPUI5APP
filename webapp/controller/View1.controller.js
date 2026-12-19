@@ -123,6 +123,9 @@ sap.ui.define([
         onPrintButtonPress: function () {
             window.print();
         },
+        onCreateBulkEmp: function () {
+            this.getOwnerComponent().getRouter().navTo("RouteView5");
+        },
         onCreate: function () {
             this.getOwnerComponent().getRouter().navTo("RouteView3");
         },
@@ -148,7 +151,7 @@ sap.ui.define([
             var empId = selRow.getBindingContext().getObject().Empid;
             var oModel = this.getOwnerComponent().getModel();
             oModel.remove("/EmployeeSet('" + empId + "')", {
-                success: function (oData,response) {
+                success: function (oData, response) {
                     MessageBox.success("Employee Deleted Successfully");
                 },
                 error: function (oError) {

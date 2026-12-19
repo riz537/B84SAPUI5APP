@@ -74,6 +74,11 @@
         {
           "uri": "css/style.css"
         }
+      ],
+      "js": [
+        {
+          "uri": "lib/xlsx.full.min.js"
+        }
       ]
     },
     "routing": {
@@ -111,6 +116,13 @@
           ]
         },
         {
+          "name": "RouteView5",
+          "pattern": "BulkEmp",
+          "target": [
+            "TargetView5"
+          ]
+        },
+        {
           "name": "RouteView4",
           "pattern": "UpdateEmp/{key}",
           "target": [
@@ -134,6 +146,10 @@
         "TargetView4": {
           "id": "UpdateEmp",
           "name": "UpdateEmp"
+        },
+        "TargetView5": {
+          "id": "BulkEmp",
+          "name": "BulkEmp"
         }
       }
     },
